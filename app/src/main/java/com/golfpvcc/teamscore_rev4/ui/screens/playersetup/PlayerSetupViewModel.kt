@@ -15,6 +15,7 @@ import com.golfpvcc.teamscore_rev4.database.model.ScoreCardRecord
 import com.golfpvcc.teamscore_rev4.ui.screens.summary.utils.getLocalDate
 import com.golfpvcc.teamscore_rev4.utils.BACK_NINE_TOTAL_DISPLAYED
 import com.golfpvcc.teamscore_rev4.utils.DISPLAY_SCORE_CARD_SCREEN
+import com.golfpvcc.teamscore_rev4.utils.MAX_HANDICAP
 import com.golfpvcc.teamscore_rev4.utils.MAX_PLAYERS
 import com.golfpvcc.teamscore_rev4.utils.MINIMUM_LEN_OF_PLAYER_NAME
 import com.golfpvcc.teamscore_rev4.utils.SCORE_CARD_REC_ID
@@ -158,6 +159,53 @@ class PlayerSetupViewModel(
         state = state.copy(observer = !state.observer)
     }
 
+    fun onHandicapFieldClick(idx: Int) {
+        state = state.copy(
+            mDisplayHandicapDialog = true,
+            mHandicapDialogPlayerIdx = idx,
+            mHandicapDialogValue = state.mPlayerRecords[idx].mHandicap,
+        )
+    }
+
+    fun onHandicapDialogAction(action: HandicapDialogAction) {
+        when (action) {
+            is HandicapDialogAction.Digit -> {
+                val isNegative = state.mHandicapDialogValue.startsWith("-")
+                val digits = state.mHandicapDialogValue.removePrefix("-")
+                if (digits.length < MAX_HANDICAP) {
+                    val newDigits = digits + action.digit.toString()
+                    state = state.copy(
+                        mHandicapDialogValue = if (isNegative) "-$newDigits" else newDigits
+                    )
+                }
+            }
+
+            HandicapDialogAction.ToggleSign -> {
+                if (state.mHandicapDialogValue.isNotEmpty()) {
+                    state = state.copy(
+                        mHandicapDialogValue = if (state.mHandicapDialogValue.startsWith("-"))
+                            state.mHandicapDialogValue.removePrefix("-")
+                        else
+                            "-${state.mHandicapDialogValue}"
+                    )
+                }
+            }
+
+            HandicapDialogAction.Clear -> {
+                state = state.copy(mHandicapDialogValue = "")
+            }
+
+            HandicapDialogAction.Done -> {
+                onPlayerHandicapChange(state.mHandicapDialogPlayerIdx, state.mHandicapDialogValue)
+                state = state.copy(mDisplayHandicapDialog = false)
+            }
+
+            HandicapDialogAction.Cancel -> {
+                state = state.copy(mDisplayHandicapDialog = false)
+            }
+        }
+    }
+
     fun onButtonNewGame(): Int {
         viewModelScope.launch(Dispatchers.IO) {
             deleteAllPlayerRecords()
@@ -241,6 +289,9 @@ data class ScoreCardState(
     val scoreCardRecId: Int = SCORE_CARD_REC_ID,    // score card record ID
     val observer: Boolean = false,
     val mNextScreen: Int = 0,
+    val mDisplayHandicapDialog: Boolean = false,
+    val mHandicapDialogPlayerIdx: Int = -1,
+    val mHandicapDialogValue: String = "",   // working buffer, signed digits only, e.g. "-2"
 )
 
 // Have points table

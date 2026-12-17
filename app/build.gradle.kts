@@ -34,8 +34,8 @@ android {
         applicationId = "com.golfpvcc.teamscore_rev4"
         minSdk = 30
         targetSdk = 36
-        versionCode = 4
-        versionName = "3.01"
+        versionCode = 5
+        versionName = "3.02"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

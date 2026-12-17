@@ -2,7 +2,9 @@ package com.golfpvcc.teamscore_rev4.ui.screens.playersetup
 
 import android.util.Log
 import android.widget.Toast
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,10 +32,9 @@ import androidx.navigation.NavHostController
 import com.golfpvcc.teamscore_rev4.ui.navigation.ROOT_GRAPH_ROUTE
 import com.golfpvcc.teamscore_rev4.ui.navigation.ROUTE_CONFIGURATION
 import com.golfpvcc.teamscore_rev4.ui.navigation.TeamScoreScreen
+import com.golfpvcc.teamscore_rev4.ui.screens.formatHandicapForDisplay
 import com.golfpvcc.teamscore_rev4.ui.theme.shape
 import com.golfpvcc.teamscore_rev4.utils.DISPLAY_SCORE_CARD_SCREEN
-import com.golfpvcc.teamscore_rev4.utils.LAST_PLAYER
-import com.golfpvcc.teamscore_rev4.utils.MAX_HANDICAP
 import com.golfpvcc.teamscore_rev4.utils.MAX_PLAYER_NAME
 import com.golfpvcc.teamscore_rev4.utils.USER_CANCEL
 
@@ -58,23 +59,39 @@ fun EnterPlayerInfo(
             imeAction = ImeAction.Next,
             modifier = modifier.width(175.dp),
         )
-        val keyboardType: ImeAction = if (index == LAST_PLAYER) {
-            ImeAction.Done
-        } else {
-            ImeAction.Next
-        }
         Spacer(modifier = Modifier.size(10.dp))
-        GetPlayerSetupInformation(
-            index = index,
-            mMaxLength = MAX_HANDICAP,
-            placeHolder = "Strokes",
-            nameOrHandicap = viewModel.state.mPlayerRecords[index].mHandicap.toString(),
-            updatedData = viewModel::onPlayerHandicapChange,
-            KeyboardType.Number,
-            imeAction = keyboardType,
+        GetPlayerHandicapField(
+            handicap = viewModel.state.mPlayerRecords[index].mHandicap,
+            onClick = { viewModel.onHandicapFieldClick(index) },
             modifier = modifier.width(120.dp),
         )
+    }
+}
 
+@Composable
+fun GetPlayerHandicapField(
+    handicap: String,
+    onClick: () -> Unit,
+    modifier: Modifier,
+) {
+    Box(modifier = modifier.clickable { onClick() }) {
+        OutlinedTextField(
+            modifier = Modifier.fillMaxWidth(),
+            value = formatHandicapForDisplay(handicap),
+            onValueChange = {},
+            readOnly = true,
+            enabled = false,
+            textStyle = MaterialTheme.typography.headlineSmall,
+            singleLine = true,
+            label = { Text(text = "Strokes") },
+            placeholder = { Text(text = "Strokes") },
+            shape = shape.small,
+            colors = OutlinedTextFieldDefaults.colors(
+                disabledBorderColor = Color.Blue,
+                disabledLabelColor = Color.Blue,
+                disabledTextColor = MaterialTheme.colorScheme.onSurface,
+            ),
+        )
     }
 }
 

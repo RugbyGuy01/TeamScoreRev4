@@ -34,6 +34,8 @@ import com.golfpvcc.teamscore_rev4.utils.FRONT_NINE_TOTAL_DISPLAYED
 import com.golfpvcc.teamscore_rev4.utils.PLAYER_STROKES_1
 import com.golfpvcc.teamscore_rev4.utils.PLAYER_STROKES_2
 import com.golfpvcc.teamscore_rev4.utils.PLAYER_STROKES_3
+import com.golfpvcc.teamscore_rev4.utils.PLAYER_STROKES_MINUS_1
+import com.golfpvcc.teamscore_rev4.utils.PLAYER_STROKES_MINUS_2
 import com.golfpvcc.teamscore_rev4.utils.PointTable
 import com.golfpvcc.teamscore_rev4.utils.SUMMARY_BUTTON_TEXT
 import com.golfpvcc.teamscore_rev4.utils.TEAM_GROSS_SCORE
@@ -68,6 +70,9 @@ fun CardButton(
     }
 }
 
+fun formatHandicapForDisplay(handicap: String): String =
+    if (handicap.startsWith("-")) "+" + handicap.removePrefix("-") else handicap
+
 fun playerStokes(playerStrokes: Int): Int {
     val strokeResult: Int
 
@@ -82,6 +87,14 @@ fun playerStokes(playerStrokes: Int): Int {
 
         PLAYER_STROKES_3 -> {
             strokeResult = 3
+        }
+
+        PLAYER_STROKES_MINUS_1 -> {
+            strokeResult = -1
+        }
+
+        PLAYER_STROKES_MINUS_2 -> {
+            strokeResult = -2
         }
 
         else -> {

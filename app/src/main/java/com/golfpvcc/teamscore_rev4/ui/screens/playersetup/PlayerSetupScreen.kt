@@ -66,6 +66,7 @@ fun PlayerSetupScreen(
                 .padding(5.dp)
                 .fillMaxHeight()
         ) {
+            HandicapKeypadDialog(viewModel)
             DisplayCourseNameAndTeeSelection(modifier, viewModel)
             Spacer(modifier = Modifier.size(20.dp))
             Column(

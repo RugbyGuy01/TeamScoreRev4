@@ -32,6 +32,7 @@ import com.golfpvcc.teamscore_rev4.utils.TEAM_GROSS_SCORE
 import com.golfpvcc.teamscore_rev4.utils.TEAM_NET_SCORE
 import com.golfpvcc.teamscore_rev4.utils.TEAM_SINGLE_GROSS_SCORE
 import com.golfpvcc.teamscore_rev4.utils.TEAM_SINGLE_NET_SCORE
+import com.golfpvcc.teamscore_rev4.utils.TOTAL_18_HOLE
 
 
 fun ScoreCardViewModel.highLiteTotalColumn(displayColor: Long) {
@@ -455,11 +456,23 @@ fun getPlayerStrokesForHole(
     var playerIntHdcp = playerHdcp.toInt()
     var strokesForHole = 0
     val currentHoleHandicap = holeHdcp[currentHole]
-    if (currentHoleHandicap <= playerIntHdcp) {
-        strokesForHole = 1
-        playerIntHdcp -= 18
+
+    if (playerIntHdcp >= 0) {
         if (currentHoleHandicap <= playerIntHdcp) {
-            strokesForHole = 2
+            strokesForHole = 1
+            playerIntHdcp -= 18
+            if (currentHoleHandicap <= playerIntHdcp) {
+                strokesForHole = 2
+            }
+        }
+    } else {    // plus handicap - take strokes from the highest handicap holes first
+        val plusHdcp = -playerIntHdcp
+        if (currentHoleHandicap > TOTAL_18_HOLE - plusHdcp) {
+            strokesForHole = -1
+            val remaining = plusHdcp - TOTAL_18_HOLE
+            if (remaining > 0 && currentHoleHandicap > TOTAL_18_HOLE - remaining) {
+                strokesForHole = -2
+            }
         }
     }
     Log.d("VIN", "getPlayerStrokesForHole $strokesForHole")

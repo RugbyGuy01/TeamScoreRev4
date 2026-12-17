@@ -57,6 +57,8 @@ import com.golfpvcc.teamscore_rev4.utils.DOUBLE_TEAM_SCORE
 import com.golfpvcc.teamscore_rev4.utils.FRONT_NINE_DISPLAY
 import com.golfpvcc.teamscore_rev4.utils.YELLOW_GETS_1_STROKES
 import com.golfpvcc.teamscore_rev4.utils.ORANGE_GETS_2_STROKES
+import com.golfpvcc.teamscore_rev4.utils.LIME_GREEN_LOSES_1_STROKE
+import com.golfpvcc.teamscore_rev4.utils.LIME_GREEN_LOSES_2_STROKES
 import com.golfpvcc.teamscore_rev4.utils.PURPLE_TWO_UNDER_PAR
 import com.golfpvcc.teamscore_rev4.utils.RED_ONE_UNDER_PAR
 import com.golfpvcc.teamscore_rev4.utils.TEAM_GROSS_SCORE
@@ -327,6 +329,14 @@ open class ScoreCardViewModel() : ViewModel() {
 
             2 -> {
                 backGroundColor = Color(ORANGE_GETS_2_STROKES)
+            }
+
+            -1 -> {
+                backGroundColor = Color(LIME_GREEN_LOSES_1_STROKE)
+            }
+
+            -2 -> {
+                backGroundColor = Color(LIME_GREEN_LOSES_2_STROKES)
             }
         }
         return (backGroundColor)

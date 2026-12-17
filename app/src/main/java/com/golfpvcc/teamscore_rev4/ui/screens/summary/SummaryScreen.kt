@@ -58,6 +58,7 @@ import androidx.navigation.NavHostController
 import com.golfpvcc.teamscore_rev4.ui.navigation.ROOT_GRAPH_ROUTE
 import com.golfpvcc.teamscore_rev4.ui.navigation.TeamScoreScreen
 import com.golfpvcc.teamscore_rev4.ui.screens.CardButton
+import com.golfpvcc.teamscore_rev4.ui.screens.formatHandicapForDisplay
 import com.golfpvcc.teamscore_rev4.ui.screens.scorecard.utils.DISPLAY_MODE_6_6_X
 import com.golfpvcc.teamscore_rev4.ui.screens.scorecard.utils.DISPLAY_MODE_6_X_6
 import com.golfpvcc.teamscore_rev4.ui.screens.scorecard.utils.DISPLAY_MODE_X_6_6
@@ -520,7 +521,7 @@ fun DisplayPlayerNameAndScore(player: PlayerSummary, onAction: (SummaryActions) 
         )
         Spacer(modifier = Modifier.width(15.dp))
         Text(
-            text = player.mPlayer.mHdcp + "-" + player.mPlayer.mName,
+            text = formatHandicapForDisplay(player.mPlayer.mHdcp) + "-" + player.mPlayer.mName,
             Modifier.weight(.6f),
             fontSize = SUMMARY_NAME_TEXT_SIZE.sp,
             color = Color.Blue

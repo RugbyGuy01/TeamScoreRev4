@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.golfpvcc.teamscore_rev4.ui.screens.formatHandicapForDisplay
 import com.golfpvcc.teamscore_rev4.ui.screens.scorecard.ScoreCardViewModel
 import com.golfpvcc.teamscore_rev4.ui.screens.scorecard.utils.ScoreCardActions
 import com.golfpvcc.teamscore_rev4.ui.theme.shape
@@ -131,7 +132,7 @@ fun EnterPlayersScores(
                                         Row(horizontalArrangement = Arrangement.Start,
                                             verticalAlignment = CenterVertically) {
                                             val playerName =
-                                                rowPlayerNames[idx].mHdcp + " - " + rowPlayerNames[idx].mName
+                                                formatHandicapForDisplay(rowPlayerNames[idx].mHdcp) + " - " + rowPlayerNames[idx].mName
 
                                             val playerStokeHoleColor =
                                                 scoreCardViewModel.getStokeOnHolePlayerColor( //determine the stokes a player gets on hole by the color
